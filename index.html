@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Онлайн-библиотека электронных книг по подписке.">
+<title>Лист — онлайн-библиотека</title>
+<style>
+:root{--ink:#25251f;--muted:#77776e;--paper:#f7f5ef;--card:#fffefa;--line:#e7e3d9;--accent:#66745b;--accent2:#e8ecdf}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{padding:22px 0;border-bottom:1px solid var(--line);background:#fbfaf6}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font:700 28px Georgia,serif;letter-spacing:-1px}.logo span{color:var(--accent)}
+.navlinks{display:flex;gap:22px;align-items:center}.navlinks a{text-decoration:none;color:var(--muted);font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:white;text-decoration:none;padding:12px 19px;border-radius:999px;font-weight:650;border:0;cursor:pointer}
+.btn.light{background:var(--accent2);color:var(--ink)}
+.hero{padding:76px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-size:12px;font-weight:750}
+h1{font:500 clamp(42px,6vw,68px)/1.04 Georgia,serif;letter-spacing:-2px;margin:14px 0 20px}
+.hero p{font-size:18px;color:var(--muted);max-width:570px}
+.hero-art{background:#e8e7dc;border-radius:28px;min-height:320px;display:grid;place-items:center;padding:35px;position:relative;overflow:hidden}
+.stack{width:205px;height:260px;background:#fbf8ee;border-radius:7px;box-shadow:18px 18px 0 #c6c8b7,30px 30px 35px #8b8b7a55;transform:rotate(-5deg);padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.stack small{letter-spacing:2px;color:#7a806e}.stack strong{font:36px/1.05 Georgia,serif}.stack em{font-size:12px;color:#777}
+.section{padding:50px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+h2{font:500 36px Georgia,serif;margin:0}.sub{color:var(--muted);margin:7px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 25px}.filter{border:1px solid var(--line);background:transparent;padding:8px 14px;border-radius:30px;cursor:pointer;color:var(--muted)}.filter.active{background:var(--accent2);border-color:#d3d9c8;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.book{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}.cover{aspect-ratio:3/4;border-radius:9px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#30352b;background:linear-gradient(145deg,#e7e3d5,#c6cbb9)}.cover.c2{background:linear-gradient(145deg,#e8d9d0,#c6a99a)}.cover.c3{background:linear-gradient(145deg,#d9e0dc,#9eafa5)}.cover.c4{background:linear-gradient(145deg,#e8dfc7,#c7b78e)}.cover small{font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.cover b{font:27px/1.05 Georgia,serif}.book h3{font-size:15px;margin:12px 0 3px}.book p{font-size:13px;color:var(--muted);margin:0}.tag{display:inline-block;margin-top:9px;font-size:11px;color:var(--accent);background:var(--accent2);padding:4px 8px;border-radius:20px}
+.locked{position:relative}.locked:after{content:"Для подписчиков";position:absolute;inset:auto 8px 8px;background:#fffefaed;border-radius:7px;padding:8px;text-align:center;font-size:11px;font-weight:700}
+.pricing{background:#e9ebe2;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.price{font:48px Georgia,serif}.price small{font:15px system-ui;color:var(--muted)}
+ul{padding-left:20px;color:var(--muted)}li{margin:8px 0}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+footer{padding:30px 0 45px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#17181199;z-index:5;place-items:center;padding:20px}.modal.show{display:grid}.dialog{max-width:440px;width:100%;background:#fffefa;border-radius:18px;padding:26px}.dialog h3{font:28px Georgia,serif;margin:0 0 10px}.dialog p{color:var(--muted)}.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:48px 0}.hero-art{min-height:260px}.pricing{grid-template-columns:1fr}.navlinks a:not(.btn){display:none}}
+@media(max-width:430px){.grid{gap:10px}.book{padding:8px}.cover{padding:12px}.cover b{font-size:22px}.sectionhead{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><div class="logo">лист<span>.</span></div><div class="navlinks"><a href="#library">Библиотека</a><a href="#membership">Подписка</a><a href="#about">О проекте</a><a class="btn" href="#membership">Получить доступ</a></div></nav></div></header>
+<main>
+<section class="wrap hero">
+ <div><div class="eyebrow">Твоя тихая книжная полка</div><h1>Читай. Расти.<br>Открывай новое.</h1><p>Онлайн-библиотека электронных книг для тех, кто любит узнавать новое и находить время для себя. Одна подписка — доступ к библиотеке.</p><a class="btn" href="#membership">Посмотреть подписку</a></div>
+ <div class="hero-art"><div class="stack"><small>БИБЛИОТЕКА «ЛИСТ»</small><strong>Время<br>для себя</strong><em>Читай в своём ритме · 2026</em></div></div>
+</section>
+<section class="wrap section" id="library">
+ <div class="sectionhead"><div><div class="eyebrow">Подборка библиотеки</div><h2>Найди свою следующую книгу</h2><p class="sub">Демонстрационные карточки — замени их своими книгами и обложками.</p></div></div>
+ <div class="filters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="self">Саморазвитие</button><button class="filter" data-filter="mind">Психология</button><button class="filter" data-filter="money">Финансы</button><button class="filter" data-filter="fiction">Проза</button></div>
+ <div class="grid" id="books">
+  <article class="book" data-cat="self"><div class="cover"><small>Практический гид</small><b>Маленькие<br>шаги</b><small>ЛИСТ · 01</small></div><h3>Маленькие шаги</h3><p>Привычки и личная эффективность</p><span class="tag">Саморазвитие</span></article>
+  <article class="book" data-cat="mind"><div class="cover c2"><small>Бережно о себе</small><b>Пауза<br>и опора</b><small>ЛИСТ · 02</small></div><h3>Пауза и опора</h3><p>Дневник рефлексии и заботы о себе</p><span class="tag">Психология</span></article>
+  <article class="book" data-cat="money"><div class="cover c3"><small>Личные финансы</small><b>Деньги<br>без хаоса</b><small>ЛИСТ · 03</small></div><h3>Деньги без хаоса</h3><p>Бюджет, цели и осознанные расходы</p><span class="tag">Финансы</span></article>
+  <article class="book locked" data-cat="fiction"><div class="cover c4"><small>Истории</small><b>Тихий<br>город</b><small>ЛИСТ · 04</small></div><h3>Тихий город</h3><p>Место для художественной прозы</p><span class="tag">Проза · пример</span></article>
+ </div>
+</section>
+<section class="wrap section" id="membership">
+ <div class="pricing"><div><div class="eyebrow">Членство в библиотеке</div><h2>Больше чтения — меньше сложностей</h2><p class="sub">Одна подписка для доступа к материалам библиотеки. Наполнение и условия можно настроить под свою модель.</p></div>
+ <div><div class="price">€5,99 <small>/ месяц · пример цены</small></div><ul><li>Доступ к каталогу для участников</li><li>Новые материалы по мере публикации</li><li>Чтение в удобном темпе</li><li>Отмена согласно условиям подписки</li></ul><button class="btn" id="subscribe">Оформить подписку</button><p class="note">Демонстрационный сайт: кнопка пока не принимает оплату и не создаёт аккаунты.</p></div></div>
+</section>
+<section class="wrap section" id="about"><div class="eyebrow">О библиотеке</div><h2>Небольшое пространство для больших открытий</h2><p class="sub" style="max-width:650px">«Лист» — концепция независимой цифровой библиотеки. Здесь можно собрать собственные электронные книги, легально лицензированные произведения и материалы приглашённых авторов.</p></section>
+</main>
+<footer><div class="wrap">© 2026 Лист — концепт онлайн-библиотеки. Контакты · Условия использования · Политика конфиденциальности<br><br>Перед реальным запуском добавь юридические документы, сведения о продавце и рабочую платёжную интеграцию.</div></footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" id="close" aria-label="Закрыть">×</button><h3>Скоро откроемся</h3><p>Это первая визуальная версия твоей библиотеки. Чтобы принимать настоящие подписки, нужно подключить платёжный сервис и настроить защищённый доступ к книгам.</p><button class="btn" id="ok">Понятно</button></div></div>
+<script>
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.book').forEach(card=>card.style.display=(b.dataset.filter==='all'||card.dataset.cat===b.dataset.filter)?'':'none')}));
+const modal=document.getElementById('modal');document.getElementById('subscribe').onclick=()=>modal.classList.add('show');document.getElementById('close').onclick=()=>modal.classList.remove('show');document.getElementById('ok').onclick=()=>modal.classList.remove('show');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+</script>
+</body></html>
